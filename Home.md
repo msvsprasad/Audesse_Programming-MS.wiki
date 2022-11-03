@@ -28,9 +28,10 @@ The newest version of the raspberry pi OS does not build Simulink code properly,
 
 ***
 
-Change default SPI:
-1. Run the matlab script.
-`cd C:\ProgramData\MATLAB\;
+**Change default SPI settings:**
+1. Change the default SPI setting from SPI0 to SPI1 by running the below script.
+```
+cd C:\ProgramData\MATLAB\;
 possibleDir = dir('**/MW_SPI.c');
 for i = 1:length(possibleDir)
     if contains(possibleDir(i).folder, 'rasp') == 1
@@ -46,10 +47,18 @@ f = regexprep(f,'/dev/spidev0.','/dev/spidev1.');
 fid  = fopen('MW_SPI.c','w');
 fprintf(fid,'%s',f);
 fclose(fid);
-disp("Successfully made " + notificationChange + " changes to SPI Config.")`
+disp("Successfully made " + notificationChange + " changes to SPI Config.")
+```
 
-2. Check if SPI script is running using `ps -ax | grep python`
 
-3. Disable SPI communication if its running.
-`sudo systemctl disable spiComm`
-`sudo systemctl stop spiComm`
+***
+
+**Disable default python SPI on MCU:**
+1. Check if any SPI script is running. 
+```ps -ax | grep python```
+
+2. Disable SPI communication if it is running.
+```
+sudo systemctl disable spiComm
+sudo systemctl stop spiComm
+```
