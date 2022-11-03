@@ -1,0 +1,55 @@
+Welcome to the Audesse_Programming-MS wiki!
+
+
+If FlexCase is not detected, the RPi module might not have rebooted.
+
+**Force reboot the RPi module in FlexCase:**
+1. Power up the FlexCase.
+2. Force the Pi to boot by quickly removing and reapplying power to the board (plug/unplug the connector and target 0.25s of a power outage).
+3. Add delay to the MCU model as described under the section 'MCU-MPU Interface (Required to Prevent Damage) in the [link](https://www.audesseinc.com/labs/resources/cm4-adapter/).
+
+
+***
+
+The newest version of the raspberry pi OS does not build Simulink code properly, hence the rollback to a previous version.
+
+**Change OS of the RPi module:**
+1. Download the backup image from the [link](https://audesseautomotiveinc.sharepoint.com/:u:/s/C-Suite/EWBuLoqFHf1JmwxSRjsLHaMBinsaRsqm_cfCQseatgcfMA?e=QgN6Sa).
+2. With power disconnected, remove the case, making sure only to place the exposed board on insulating surfaces. If you have not done this before, you can see some additional tips at [this link](https://www.audesseinc.com/labs/resources/enclosure-opening/).
+3. Connect a micro-USB data cable from your PC to the FlexCase micro-USB port.
+4. Power up the FlexCase, download, and run [Rpiboot](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) to make the device appear as a boot partition. Ignore all prompts from your PC to format or interact with the drive.
+5. Download, install and run [Raspberry Pi Imager](https://www.raspberrypi.org/software/).
+> a. If rpiboot was successful, you should be able to select the Rpi MSD for "Choose Storage".
+> b. For "Choose OS, " scroll to the bottom of the menu, select "Use custom" and select the zip file you downloaded in step 1.
+> c. Click "Write" to flash the OS. This will take several minutes. 
+9. Once completed, you can power off the FlexCase and remove the micro-USB to restore normal function.
+> a. The host name and password are FlexCase01 and audesse_temp
+
+
+***
+
+Change default SPI:
+1. Run the matlab script.
+`cd C:\ProgramData\MATLAB\;
+possibleDir = dir('**/MW_SPI.c');
+for i = 1:length(possibleDir)
+    if contains(possibleDir(i).folder, 'rasp') == 1
+       SPIDir = possibleDir(i).folder;
+    end
+end
+cd (SPIDir);
+fid = fopen('MW_SPI.c','r');
+f=fread(fid,'*char')';
+fclose(fid);
+notificationChange = count(f,"/dev/spidev0.");
+f = regexprep(f,'/dev/spidev0.','/dev/spidev1.');
+fid  = fopen('MW_SPI.c','w');
+fprintf(fid,'%s',f);
+fclose(fid);
+disp("Successfully made " + notificationChange + " changes to SPI Config.")`
+
+2. Check if SPI script is running using `ps -ax | grep python`
+
+3. Disable SPI communication if its running.
+`sudo systemctl disable spiComm`
+`sudo systemctl stop spiComm`
