@@ -19,11 +19,11 @@ The newest version of the raspberry pi OS does not build Simulink code properly,
 3. Connect a micro-USB data cable from your PC to the FlexCase micro-USB port.
 4. Power up the FlexCase, download, and run [Rpiboot](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) to make the device appear as a boot partition. Ignore all prompts from your PC to format or interact with the drive.
 5. Download, install and run [Raspberry Pi Imager](https://www.raspberrypi.org/software/).
-> a. If rpiboot was successful, you should be able to select the Rpi MSD for "Choose Storage".
-> b. For "Choose OS, " scroll to the bottom of the menu, select "Use custom" and select the zip file you downloaded in step 1.
-> c. Click "Write" to flash the OS. This will take several minutes. 
+> 1. If rpiboot was successful, you should be able to select the Rpi MSD for "Choose Storage".
+> 2.  For "Choose OS, " scroll to the bottom of the menu, select "Use custom" and select the zip file you downloaded in step 1.
+> 3. Click "Write" to flash the OS. This will take several minutes. 
 9. Once completed, you can power off the FlexCase and remove the micro-USB to restore normal function.
-> a. The host name and password are FlexCase01 and audesse_temp
+> 1. The host name and password are FlexCase01 and audesse_temp
 
 
 ***
