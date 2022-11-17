@@ -14,8 +14,8 @@ If FlexCase is not detected, the RPi module might not have rebooted.
 The newest version of the raspberry pi OS does not build Simulink code properly, hence the rollback to a previous version.
 
 **Change OS of the RPi module:**
-1. Download the backup image from the [link](https://audesseautomotiveinc.sharepoint.com/:u:/s/C-Suite/EWBuLoqFHf1JmwxSRjsLHaMBinsaRsqm_cfCQseatgcfMA?e=QgN6Sa).
-2. With power disconnected, remove the case, making sure only to place the exposed board on insulating surfaces. If you have not done this before, you can see some additional tips at [this link](https://www.audesseinc.com/labs/resources/enclosure-opening/).
+1. Download the backup image from the [link](https://www.dropbox.com/s/q65v8knit1faeis/FlexCase_CM4_Buster_Restore.zip?dl=0).
+2. With power disconnected, remove the case, making sure only to place the exposed board on insulating surfaces. If you have not done this before, you can see some additional tips at this [link](https://www.audesseinc.com/resources/enclosure-opening/).
 3. Connect a micro-USB data cable from your PC to the FlexCase micro-USB port.
 4. Power up the FlexCase, download, and run [Rpiboot](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) to make the device appear as a boot partition. Ignore all prompts from your PC to format or interact with the drive.
 5. Download, install and run [Raspberry Pi Imager](https://www.raspberrypi.org/software/).
