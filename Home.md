@@ -14,16 +14,17 @@ If FlexCase is not detected, the RPi module might not have rebooted.
 The newest version of the raspberry pi OS does not build Simulink code properly, hence the rollback to a previous version.
 
 **Change OS of the RPi module:**
-1. Download the backup image from the [link](https://www.dropbox.com/s/q65v8knit1faeis/FlexCase_CM4_Buster_Restore.zip?dl=0).
-2. With power disconnected, remove the case, making sure only to place the exposed board on insulating surfaces. If you have not done this before, you can see some additional tips at this [link](https://www.audesseinc.com/resources/enclosure-opening/).
+1. Download the OS image from the [link](https://www.dropbox.com/s/q65v8knit1faeis/FlexCase_CM4_Buster_Restore.zip?dl=0).
+2. With the power disconnected, remove the case, only placing the exposed board on insulating surfaces. If this is your first time doing this, you can see some additional tips at this [link](https://www.audesseinc.com/resources/enclosure-opening/).
 3. Connect a micro-USB data cable from your PC to the FlexCase micro-USB port.
 4. Power up the FlexCase, download, and run [Rpiboot](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) to make the device appear as a boot partition. Ignore all prompts from your PC to format or interact with the drive.
 5. Download, install and run [Raspberry Pi Imager](https://www.raspberrypi.org/software/).
 > 1. If rpiboot was successful, you should be able to select the Rpi MSD for "Choose Storage".
-> 2.  For "Choose OS, " scroll to the bottom of the menu, select "Use custom" and select the zip file you downloaded in step 1.
-> 3. Click "Write" to flash the OS. This will take several minutes. 
+> 2. For "Choose OS", scroll to the bottom of the menu, select "Use custom" and select the zip file you downloaded in step 1.
+> 3. Click "Write" to flash the OS. This will take several minutes.
 9. Once completed, you can power off the FlexCase and remove the micro-USB to restore normal function.
 > 1. The host name and password are FlexCase01 and audesse_temp
+10. Place the case back on. You will hear a click sound after a good fit.
 
 
 ***
@@ -55,7 +56,9 @@ disp("Successfully made " + notificationChange + " changes to SPI Config.")
 
 **Disable default python SPI on MCU:**
 1. Check if any SPI script is running. 
-```ps -ax | grep python```
+```
+ps -ax | grep python
+```
 
 2. Disable SPI communication if it is running.
 ```
